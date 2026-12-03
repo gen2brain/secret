@@ -34,6 +34,8 @@ key, err := s.Master(ctx, "myapp")
   D-Bus, tested with GNOME Keyring, KWallet and KeePassXC. Inside Flatpak and Snap, `Master` uses
   the [Secret portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Secret.html);
   `Set`, `Get` and `Delete` need access to the Secret Service there.
+- Windows: the Credential Manager. A secret over its limit of 2560 bytes is kept in several
+  credentials.
 
 ### License
 
