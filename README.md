@@ -36,6 +36,9 @@ key, err := s.Master(ctx, "myapp")
   `Set`, `Get` and `Delete` need access to the Secret Service there.
 - Windows: the Credential Manager. A secret over its limit of 2560 bytes is kept in several
   credentials.
+- macOS: the Keychain, generic passwords in the login keychain. macOS asks the user before a
+  program reads an item that another program, or another build of the same unsigned program,
+  has stored.
 
 ### License
 
