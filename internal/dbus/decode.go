@@ -313,6 +313,10 @@ func (d *decoder) array(elem string) (any, error) {
 			return nil, err
 		}
 
+		if f, ok := k.(float64); ok && math.IsNaN(f) {
+			return nil, fmt.Errorf("%w: NaN dict key", ErrProtocol)
+		}
+
 		v, err := d.value(elem[2 : len(elem)-1])
 		if err != nil {
 			return nil, err
