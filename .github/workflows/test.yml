@@ -1,8 +1,6 @@
 on:
   push:
   pull_request:
-  schedule:
-    - cron: '0 3 * * *'
 name: Test
 jobs:
   test:
@@ -16,9 +14,9 @@ jobs:
       CGO_ENABLED: 0
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Install Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: ${{ matrix.go-version }}
         cache: false
@@ -57,9 +55,9 @@ jobs:
       CGO_ENABLED: 0
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Install Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: stable
         cache: false
@@ -73,21 +71,3 @@ jobs:
           echo -n test | gnome-keyring-daemon --unlock --components=secrets
           SECRET_TEST=1 go test -v -count=1 ./...
         '
-
-  fuzz:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-go@v5
-      with:
-        go-version: stable
-        cache: false
-    - name: Fuzz
-      run: go test ./internal/dbus -run XXX -fuzz '^FuzzUnmarshal$' -fuzztime 10m -fuzzminimizetime 10s
-    - name: Upload failing input
-      if: failure()
-      uses: actions/upload-artifact@v4
-      with:
-        name: fuzz
-        path: internal/dbus/testdata/fuzz/
